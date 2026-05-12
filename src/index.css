@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(192, 132, 87, 0.18), transparent 32rem),
+    radial-gradient(circle at 88% 10%, rgba(238, 221, 199, 0.48), transparent 26rem),
+    linear-gradient(180deg, #fffdf9 0%, #f7f0e8 50%, #fffaf4 100%);
+  color: #2f2925;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(192, 132, 87, 0.24);
+}
+
+.auth-stage {
+  display: grid;
+  min-height: calc(100vh - 3rem);
+  place-items: center;
+}
+
+.auth-card {
+  display: grid;
+  width: min(100%, 1125px);
+  min-height: 675px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 217, 200, 0.74);
+  border-radius: 16px;
+  background: rgba(255, 253, 249, 0.96);
+  box-shadow: 0 24px 70px rgba(92, 62, 40, 0.14);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+.auth-form-pane {
+  padding: clamp(2rem, 4vw, 5.75rem);
+}
+
+.auth-dark-pane {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.42), transparent 14rem),
+    linear-gradient(160deg, #f7efe5 0%, #d8bea4 58%, #b9865f 100%);
+}
+
+.auth-dark-pane::before {
+  position: absolute;
+  inset: -30% -10% auto auto;
+  width: 28rem;
+  height: 28rem;
+  content: '';
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.34);
+}
+
+.auth-dark-content {
+  position: relative;
+  width: min(75%, 30rem);
+}
+
+@media (max-width: 900px) {
+  .auth-card {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .auth-dark-pane {
+    min-height: 22rem;
+    order: -1;
+  }
+
+  .auth-dark-content {
+    width: min(86%, 32rem);
+    padding: 3rem 0;
+  }
+}
+
+.admin-shell {
+  isolation: isolate;
+}
+
+.admin-shell aside nav::-webkit-scrollbar,
+.admin-shell .overflow-x-auto::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.admin-shell aside nav::-webkit-scrollbar-thumb,
+.admin-shell .overflow-x-auto::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.24);
+}
+
+.admin-shell table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-shell thead {
+  background: linear-gradient(180deg, rgba(251, 248, 243, 0.96), rgba(244, 238, 229, 0.94));
+}
+
+.admin-shell th {
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(232, 217, 200, 0.9);
+  color: #744a32;
+}
+
+.admin-shell td {
+  color: #533728;
+}
+
+.admin-shell tbody tr {
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.admin-shell tbody tr:hover {
+  background: rgba(251, 248, 243, 0.9);
+}
+
+.admin-shell select,
+.admin-shell textarea {
+  border-color: rgba(232, 217, 200, 0.9);
+  background: rgba(255, 253, 249, 0.94);
+  box-shadow: 0 8px 24px rgba(92, 62, 40, 0.08);
+}
+
+.admin-shell select:focus,
+.admin-shell textarea:focus {
+  border-color: #93613f;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(192, 132, 87, 0.18);
+}
+
+.admin-shell .recharts-wrapper text {
+  fill: #93613f;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.admin-shell .recharts-default-tooltip {
+  border: 1px solid rgba(232, 217, 200, 0.9) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 18px 42px rgba(92, 62, 40, 0.12) !important;
+}
+
+.storefront {
+  isolation: isolate;
+}
+
+.storefront::selection {
+  background: rgba(192, 132, 87, 0.2);
+}
+
+.storefront-tile {
+  position: relative;
+  overflow: hidden;
+}
+
+.storefront-tile::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  content: '';
+  background: linear-gradient(90deg, #93613f, #d8bea4);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.storefront-tile:hover::after {
+  opacity: 1;
+}
+
+.storefront select,
+.storefront textarea {
+  border-color: rgba(232, 217, 200, 0.9);
+  background: rgba(255, 253, 249, 0.94);
+  box-shadow: 0 8px 24px rgba(92, 62, 40, 0.07);
+}
+
+.storefront select:focus,
+.storefront textarea:focus {
+  border-color: #93613f;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(192, 132, 87, 0.18);
+}
+
+.storefront input[type='range'] {
+  height: 0.45rem;
+  cursor: pointer;
+  accent-color: #b9865f;
+  box-shadow: none;
+}
+
+.storefront table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.storefront .overflow-x-auto::-webkit-scrollbar,
+.storefront ul::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.storefront .overflow-x-auto::-webkit-scrollbar-thumb,
+.storefront ul::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.24);
+}
